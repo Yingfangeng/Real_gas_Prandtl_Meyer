@@ -19,8 +19,9 @@ if __name__ == '__main__':
         datasets.append(data)
 
     data = pd.concat(datasets, ignore_index=True)
-    data = data[data['h_2'] != 999]
-    data = data[data['Q_2'] == -1]
+    data = data[data['M_2'] != 999.0]
+    data = data[data['Q_2'] == -1.0]
+    data = data[data['integration_tolerance'] == 1000]
 
     indices = list(range(len(data)))
     random.Random(seed).shuffle(indices)
@@ -38,16 +39,16 @@ if __name__ == '__main__':
     for name, split in splits.items():
         split.to_csv(dataset_path / f'{name}.csv', index=False)
 
-    features = ['Gamma_1', 'M_1', 'theta']
+    features = ['theta', 'Gamma_1', 'M_1', 's_1']
 
     model = PySRRegressor(
         niterations=1000,
-        maxsize=15,
+        maxsize=40,
         binary_operators=['+', '-', '*', '/'],# '^'],
         unary_operators=[
-            'square', 'sqrt', 'abs',
+            'square', 'sqrt', #'abs',
            # 'sin', 'cos', 'tan', 'atan',
-            'exp', 'log',
+           # 'exp', 'log',
         ],
         elementwise_loss='loss(prediction, target) = ((prediction - target) / target)^2',
         model_selection='best',

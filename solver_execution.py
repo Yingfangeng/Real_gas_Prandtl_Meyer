@@ -9,13 +9,13 @@ if __name__ == '__main__':
 
     fluid = 'CO2'
 
-    M_1_list   = np.linspace(1.01, 2.2, 50)
+    M_1_list   = [1.1]
     
-    theta = 5
+    theta = 6
     tolerance = 1e-5
 
     T_1 = 330
-    s_1 = 1700
+    s_1 = 1150
     
     a_1 = CP.PropsSI('A', 'S', s_1, 'T', T_1, fluid)
     h_1 = CP.PropsSI('H', 'S', s_1, 'T', T_1, fluid)
@@ -44,6 +44,6 @@ if __name__ == '__main__':
         
         row.update(result)
 
-        pd.DataFrame([row]).to_csv(csv_path, mode='a', header=not os.path.exists(csv_path), index=False)
+        # pd.DataFrame([row]).to_csv(csv_path, mode='a', header=not os.path.exists(csv_path), index=False)
     
     print(result)

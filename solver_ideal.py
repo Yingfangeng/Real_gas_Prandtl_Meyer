@@ -70,13 +70,13 @@ def ideal_Prandtl_Meyer_function(T_1, s_1, M_1, theta, tolerance, fluid='CO2'):
     
 if __name__ == '__main__':
 
-    mode = 2
+    mode = 1
 
     if mode == 1:
-        M_1 = 1.1
+        M_1 = 1.3
         theta = 3
-        in_csv_path = f'real_gas_PM_dataset/real_gas_PM_result_M_{M_1}_theta_{theta}.csv'
-        out_csv_path = f'validation/ideal_CO2_validate_M_{M_1}_theta_{theta}.csv'
+        in_csv_path = f'real_gas_PM_dataset/real_gas_PM_result_M_{M_1}_theta_{theta}_extrapolate.csv'
+        out_csv_path = f'validation/ideal_CO2_validate_M_{M_1}_theta_{theta}_extrapolate.csv'
 
     elif mode == 2:
         in_csv_path = f'real_gas_PM_dataset/testing.csv'
