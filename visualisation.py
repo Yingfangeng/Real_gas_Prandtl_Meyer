@@ -354,15 +354,29 @@ def plot_isentropic_mach_number(s_0, T_0, T_1, points):
     denominator = 1 + (gamma_list - 1) * (M_list)**2
     fraction = (M_list**2 - 1) / denominator
 
-    ax.plot(T_list, M_list, marker = 'o', ms = 1)
+    ax.plot(V_list, M_list, marker = 'o', ms = 2)
     ax.set_xlabel('T')
     ax.set_ylabel('Mach Number')
     ax.grid(ls = ':')
 
     fig2, ax2 = plt.subplots()
-    ax2.plot(T_list, gamma_list)#, marker = 'o')
+    ax2.plot(T_list, a_list, marker = 'o', ms = 2)#, marker = 'o')
     ax2.grid(ls = ':')
     ax2.set_xlabel('T')
     ax2.set_ylabel('Gamma')
-    ax2.set_ylim(-10,10)
+    # ax2.set_ylim(-10,10)
     plt.show()
+
+
+
+def plot_nozzle_geometry(path):
+
+    df = pd.read_csv(path)
+
+    fig, ax = plt.subplots()
+
+    x = np.linspace(0,1,len(df))
+    ax.plot(df['M'], df['A_ratio'])
+    ax.grid(ls = ':')
+    ax.set_ylim(0,5)
+    plt.show

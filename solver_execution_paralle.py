@@ -17,17 +17,17 @@ if __name__ == '__main__':
     # s_1_list   = np.linspace(1150, 1700, 32)
     # T_1_list   = np.linspace(330, 350, 32)
 
-    s_1_list   = np.linspace(1150, 1700, 32)
-    T_1_list   = np.linspace(350, 370, 32)
+    s_1_list   = np.linspace(1150, 2500, 64)
+    T_1_list   = np.linspace(350, 500, 64)
     
-    M_1_list   = [1.3]
-    theta_list = [3]
+    M_1_list   = [1.1, 1.2, 1.3, 1.4, 1.5]
+    theta_list = [1, 2, 3, 4, 5]
 
     tolerance = 1e-5
 
     for M_1 in M_1_list:
         for theta in theta_list:
-            csv_path = f'real_gas_PM_dataset/real_gas_PM_result_M_{M_1}_theta_{theta}_extrapolate.csv'
+            csv_path = f'real_gas_PM_dataset/extrapolation_set/real_gas_PM_result_M_{M_1}_theta_{theta}_extrapolate.csv'
 
 
             with ProcessPoolExecutor(max_workers=cores) as executor:

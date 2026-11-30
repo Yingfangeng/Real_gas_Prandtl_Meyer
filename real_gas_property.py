@@ -357,9 +357,15 @@ def dP_drho(T1, S1, dT, fluid):
 
 # calculating dc/drho on isentrope (constant s)
 def dc_drho(T1, S1, dT, fluid):
+
         
         D_lower = PropsSI('D', 'T', T1-dT, 'S', S1, fluid)
+        Q_lower = PropsSI('Q', 'T', T1-dT, 'S', S1, fluid)
         D_upper = PropsSI('D', 'T', T1   , 'S', S1, fluid)
+        Q_upper = PropsSI('Q', 'T', T1   , 'S', S1, fluid)
+
+        if Q_upper == -1 and Q_lower != -1:
+            print('not consistent')
 
         c_lower = (dP_drho(T1-dT, S1, dT, fluid))**0.5
         c_upper = (dP_drho(T1   , S1, dT, fluid))**0.5
@@ -742,7 +748,7 @@ def equilibrium_wet_vapour_speed_of_sound(alpha, D_mixture, T_mixture, S_mixture
 
     # P  = PropsSI('P', 'D', D_mixture, 'S', S_mixture, fluid_name)
     P  = PropsSI('P', 'T', T_mixture, 'S', S_mixture, fluid_name)
-    dP = 10.0
+    dP = 0.0001
 
     # partial rho_vapour partial p
     D_vapour_upper = PropsSI('D', 'P', P+dP, 'Q', 1, fluid_name)
